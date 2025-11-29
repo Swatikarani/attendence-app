@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student QR Code</title>
+
+    <script src="scripts/qrcode.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/styles.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 100vh;">
+
+    <div class="card-custom w-75 text-center">
+
+        <h2 class="fw-bold">🎓 Student QR Generator</h2>
+        <p class="mt-2">Enter your Student ID to generate your QR Code</p>
+
+        <input type="text" id="studentId" class="form-control w-50 mx-auto mt-3" placeholder="Enter Student ID">
+
+        <button class="btn btn-primary btn-custom mt-4" onclick="generateQRCode()">Generate QR</button>
+
+        <div id="qrcode" class="mt-4"></div>
+
+    </div>
+
+</div>
+
+<script>
+function generateQRCode() {
+    let id = document.getElementById("studentId").value;
+
+    if (id === "") {
+        alert("Please enter Student ID");
+        return;
+    }
+
+    document.getElementById("qrcode").innerHTML = "";
+
+    let qr = new QRCode(document.getElementById("qrcode"), {
+        text: id,
+        width: 200,
+        height: 200
+    });
+}
+</script>
+
+</body>
+</html>
